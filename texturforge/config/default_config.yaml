@@ -1,0 +1,81 @@
+data:
+  data_root: "D:/TexturForgeData"
+  sources: ["ambientcg", "polyhaven"]
+  rate_limit: 2.0
+  download_workers: 4
+  download_resolution: "4K"
+  working_resolution: 2048
+  patch_size: 256
+  random_crops: 0
+  train_val_split: 0.9
+
+model:
+  unet:
+    encoder_channels: [64, 128, 256, 512]
+    bottleneck_channels: 512
+    num_residual_blocks: 2
+  clip_model: "openai/clip-vit-large-patch14"
+  lora:
+    rank: 32
+    alpha: 32
+    sd_model: "runwayml/stable-diffusion-v1-5"
+
+training:
+  pix2pix:
+    epochs: 100
+    batch_size: 16
+    lr: 0.0002
+    adam_betas: [0.5, 0.999]
+    scheduler: "cosine"
+    l1_weight: 1.0
+    perceptual_weight: 0.1
+    normal_detail_weight: 1.0
+    map_weights: [3.0, 1.0, 1.0, 1.0]
+    gradient_clip: 1.0
+    checkpoint_every: 1
+    sample_every: 1
+  lora:
+    epochs: 50
+    batch_size: 4
+    lr: 0.0001
+    scheduler: "cosine_warmup"
+    warmup_steps: 500
+    checkpoint_every: 1
+    sample_every: 5
+    sample_prompts:
+      - "red brick wall"
+      - "mossy granite rock"
+      - "dry cracked mud"
+      - "green grass"
+      - "rusty metal plate"
+      - "white marble"
+      - "wood planks"
+      - "concrete pavement"
+
+inference:
+  tile_size: 512
+  tile_overlap: 128
+  tile_batch_size: 4
+  diffusion_steps: 25
+  guidance_scale: 7.5
+  upscaler: "lanczos"
+  seamless: false
+  default_resolution: 4096
+
+export:
+  default_format: "gltf"
+  maya_renderer: "arnold"
+  texture_format: "png_8bit"
+
+gui:
+  window_width: 1600
+  window_height: 900
+  camera_distance: 3.0
+  camera_elevation: 20.0
+  camera_azimuth: 45.0
+  light_intensity: 300.0
+  ambient_color: [0.03, 0.03, 0.03]
+  displacement_scale: 0.05
+  parallax_layers: 32
+
+seed: 42

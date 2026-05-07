@@ -1,0 +1,73 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments and package manager caches
+.venv/
+venv/
+env/
+ENV/
+.uv-cache/
+
+# Build and packaging outputs
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Local secrets and machine-specific config
+.env
+.env.*
+!.env.example
+.python-version
+.vscode/
+.idea/
+
+# Training datasets and generated artifacts
+datasets/
+dataset/
+staging/
+normalized/
+training_manifest.json
+material_groups.json
+dataset_profile.json
+normalization_report.json
+download_manifest.json
+metadata.jsonl
+metadata.jsonl.bak
+caption_review.csv
+
+# ML checkpoints and experiment outputs
+checkpoints/
+runs/
+wandb/
+tensorboard/
+lightning_logs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Generated texture/material/export outputs
+output/
+outputs/
+exports/
+generated/
+samples/
+*.glb
+*.usdc
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+Thumbs.db
+.DS_Store

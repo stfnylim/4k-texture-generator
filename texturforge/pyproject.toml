@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "texturforge"
+version = "0.1.0"
+description = "Text-prompted CC0 PBR texture generation with training, preview, and export tools."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "TexturForge contributors" }]
+dependencies = [
+  "torch>=2.0",
+  "torchvision>=0.15",
+  "diffusers>=0.25",
+  "transformers>=4.36",
+  "safetensors>=0.4",
+  "accelerate>=0.25",
+  "Pillow>=10.0",
+  "numpy>=1.24",
+  "scipy>=1.11",
+  "imgui[glfw]>=2.0",
+  "PyOpenGL>=3.1.7",
+  "PyOpenGL-accelerate>=3.1.7",
+  "glfw>=2.6",
+  "pygltflib>=1.16",
+  "requests>=2.31",
+  "tqdm>=4.66",
+  "pyyaml>=6.0",
+  "tensorboard>=2.15",
+  "pandas>=2.1",
+  "realesrgan>=0.3.0",
+]
+
+[project.scripts]
+texturforge-download = "scripts.download_data:main"
+texturforge-prepare = "scripts.prepare_dataset:main"
+texturforge-train = "scripts.train:main"
+texturforge-generate = "scripts.generate:main"
+texturforge-gui = "scripts.run_gui:main"
+
+[tool.setuptools]
+packages = ["config", "data", "models", "training", "inference", "export", "gui", "scripts"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+gui = ["shaders/*.glsl"]
+config = ["*.yaml"]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+torchvision = { index = "pytorch-cu126" }
